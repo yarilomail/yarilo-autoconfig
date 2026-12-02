@@ -2,5 +2,29 @@ apiVersion: v2
 name: yarilo-autoconfig
 description: Mail client autoconfiguration for yarilo (Thunderbird autoconfig, Outlook Autodiscover)
 type: application
-version: 0.1.7
-appVersion: "0.1.7"
+version: 0.1.8
+appVersion: "0.1.8"
+
+# Shown on the Artifact Hub package page.
+annotations:
+  artifacthub.io/license: AGPL-3.0
+  artifacthub.io/links: |
+    - name: Website
+      url: https://yarilomail.org
+    - name: Documentation
+      url: https://doc.yarilomail.org/latest/installation/autoconfig.html
+    - name: Source
+      url: https://github.com/yarilomail/yarilo-autoconfig
+
+keywords:
+  - autoconfig
+  - autodiscover
+  - thunderbird
+  - outlook
+  - mail
+  - email
+  - kubernetes
+icon: https://raw.githubusercontent.com/yarilomail/yarilo/main/docs/icon.svg
+home: https://yarilomail.org
+sources:
+  - https://github.com/yarilomail/yarilo-autoconfig

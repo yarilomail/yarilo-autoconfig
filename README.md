@@ -154,7 +154,9 @@ helm lint helm -f hack/ci-values.yaml
 `appVersion` in `helm/Chart.yaml` is the release trigger, and `version` is kept
 equal to it. A merge to `main` with a new value builds the image tagged
 `<version>` (no `v`), creates the git tag `v<version>` and a GitHub release.
-Every build on `main` also pushes `latest` and the short commit SHA.
+Every build on `main` also pushes `latest` and the short commit SHA. A
+release also pushes the chart to
+`oci://ghcr.io/yarilomail/charts/yarilo-autoconfig`, signed with cosign.
 
 The image is published to two registries with the same tags:
 `docker.io/0kaba0/yarilo-autoconfig` (the chart's default) and
