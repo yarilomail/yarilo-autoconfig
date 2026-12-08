@@ -20,7 +20,10 @@ env:
   GOTOOLCHAIN: local
 
 jobs:
+  # Lint and Test are required PR checks; a push only lands a commit a PR
+  # has already checked, so push runs build alone.
   lint:
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -68,6 +71,7 @@ jobs:
           ! helm template ci helm > /dev/null 2>&1
 
   test:
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -83,8 +87,7 @@ jobs:
         run: go test -race -count=1 ./...
 
   build:
-    needs: [lint, test]
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     concurrency:
       group: build-main
