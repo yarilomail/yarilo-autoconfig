@@ -2,8 +2,8 @@ apiVersion: v2
 name: yarilo-autoconfig
 description: Mail client autoconfiguration for yarilo (Thunderbird autoconfig, Outlook Autodiscover)
 type: application
-version: 0.1.8
-appVersion: "0.1.8"
+version: 0.1.9
+appVersion: "0.1.9"
 
 # Shown on the Artifact Hub package page.
 annotations:
